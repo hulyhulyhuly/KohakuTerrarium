@@ -231,15 +231,15 @@ class TestLogRequestShape:
         assert any(r.levelno == logging.DEBUG for r in handler.records)
 
 
-def test_antigravity_signed_parts_never_reach_openai():
+def test_internal_provider_state_fields_never_reach_openai():
     messages = [
         {
             "role": "assistant",
             "content": "ok",
-            "_kt_antigravity_content": {"parts": [{"thoughtSignature": "private"}]},
+            "_kt_provider_state": {"opaque": "private"},
         }
     ]
     assert strip_internal_message_fields(messages) == [
         {"role": "assistant", "content": "ok"}
     ]
-    assert "_kt_antigravity_content" in messages[0]
+    assert "_kt_provider_state" in messages[0]
